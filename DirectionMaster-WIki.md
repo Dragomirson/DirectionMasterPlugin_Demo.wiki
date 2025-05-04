@@ -55,11 +55,158 @@
 *Configure Settings:
     - In the `DirectionMasterComponent`, adjust the `Settings` struct to configure the direction mode, snapping, smoothing, and visual options (see Configuration Options (#configuration-options)).
 
+### Configuring Direction Modes
+
+The plugin supports three direction modes, set via the `Direction Mode` property:
+
+* **Manual**:
+    - Direction is controlled by user input (e.g., mouse or gamepad).
+    - Use the `UpdateDirectionFromInput` function to pass input values (e.g., from a Blueprint tick event).
+    - Configure `Input Settings` for sensitivity and dead zone.
+* **Target**:
+    - Points toward a specified `Target Actor` (e.g., an enemy or objective).
+    - Set the `Target Actor` property in the component.
+    - Choose between camera-based (screen-space) or world-space calculations using `Use Camera Rotation`.
+* **Location**:
+    - Points toward a fixed Target Location in the world.
+    - Set the Target Location property.
+    - Supports vertical (pitch) calculations for 3D direction indicators.
+
+### Customizing the Widget
+
+* Create a Blueprint class inheriting from `DirectionIndicatorWidget`.
+* Implement the following functions in the Blueprint:
+    - `UpdateDirection`: Update the widget's appearance based on the provided angle (e.g., rotate an arrow image).
+    - `StopUpdatingDirection`: Handle pausing updates (e.g., freeze the arrow).
+    - `ResumeUpdatingDirection`: Resume updates (e.g., animate the arrow back to active).
+* Example: Rotate a UI image based on the `Angle` parameter using a `Set Render Transform Angle` node.
+
+### Blueprint Integration
+
+* **Add to HUD**:
+    - Add the `DirectionIndicatorWidget` to your game's HUD Blueprint.
+    - Ensure the `DirectionMasterComponent` is attached to an actor (e.g., the player) and references the widget.
+* **Handle Input** (for Manual Mode):
+    - In your player Blueprint, capture input (e.g., mouse or gamepad axes).
+    - Call `UpdateDirectionFromInput` on the `DirectionMasterComponent`, passing the input values and `DeltaTime`.
+* **Dynamic Updates**:
+    - Use `SetTarget` or `SetTargetLocation` to dynamically change the target in `Target` or `Location` modes.
+    - Use `StopUpdatingDirection` and `ResumeUpdatingDirection` to pause/resume updates.
+
+***
+
+### Code Structure
+
+The plugin is organized into the following files:
+* **DirectionMaster.h/.cpp**: Module interface for plugin initialization and shutdown.
+
+* **DirectionMasterComponent.h/.cpp**: Core component handling direction calculations, input processing, and widget updates.
+
+* **DirectionIndicatorWidget.h/.cpp**: UI widget for visualizing direction, with Blueprint-implementable functions.
+
+* **DirectionMasterTypes.h**: Enums and structs for configuration (`EDirectionMode`, `FDirectionSettings`, etc.).
+
+Key classes:
+* `UDirectionMasterComponent`: Manages direction logic and updates the widget.
+
+* `UDirectionIndicatorWidget`: Displays the direction visually, customizable via Blueprint.
+
+* `FDirectionSettings`: Struct containing configuration options (mode, snapping, visuals, input).
+
+***
+
+### Configuration Options
+
+The `FDirectionSettings` struct in `DirectionMasterComponent` provides the following properties:
+
+| Property | Type | Description  | Default |
+| ------------- | ------------- | ------------- | ------------- |
+| `DirectionMode`  | `EDirectionMode` | Mode of direction calculation (`Manual`, `Target`, `Location`). | `Manual` |
+| `bUseCameraRotation`  | `bool`  | Use screen-space (true) or world-space (false) calculations. | `false` |
+| `DirectionOffsetAngle` | `float` | Offset for snapping angles (degrees). | `0.0` |
+| `DirectionSidesCount` | `int32` | Number of fixed directions for snapping (e.g., 4 for cardinal directions). | `4` |
+| `InputSettings.MouseSensitivity` | `float` | Sensitivity for manual input. | `1.0` |
+| `InputSettings.DeadZoneThreshold` | `float` | Minimum input value to register movement. | `0.1` |
+| `VisualSettings.TextureUpOffset` | `float` | Angle offset to align the widget's texture (degrees). | `90.0` |
+| `VisualSettings.bHideWhenBehind` | `bool` | Hide the widget when the target is behind the camera. | `true` |
+
+Additional component properties:
+
+* `SmoothingSpeed` (`float`): Speed of angle interpolation (higher = faster). Default: `10.0`.
+* `TargetActor` (`AActor*`): Actor to track in `Target` mode.
+* `TargetLocation` (`FVector`): World location to track in `Location` mode.
+* `DirectionWidget` (`UDirectionIndicatorWidget*`): Widget for displaying the direction.
+
+***
+
+### Blueprint Functions
+
+The following functions are exposed to Blueprints:
+
+StopUpdatingDirection**: Pauses direction updates and notifies the widget.
+
+* **ResumeUpdatingDirection**: Resumes direction updates and notifies the widget.
+
+* **SetDirectionMode**: Changes the direction mode (Manual, Target, Location).
+
+* **SetTarget**: Sets the target actor for Target mode.
+
+* **SetTargetLocation**: Sets the target location for Location mode.
+
+* **SetManualDirection**: Sets the direction angle directly in Manual mode.
+
+* **UpdateDirectionFromInput**: Updates the direction based on input values (for Manual mode).
+
+* **SnapAngleToSides**: Snaps an angle to fixed directions (useful for custom logic).
 
 
 
+***
 
+### C++ Functions
 
+Key functions in `UDirectionMasterComponent`:
 
+```cpp
+void UpdateDirectionFromInput(float InputX, float InputY, float DeltaTime);
+void SetDirectionMode(EDirectionMode NewMode);
+void SetTarget(AActor* NewTarget);
+void SetTargetLocation(FVector NewLocation);
+void StopUpdatingDirection();
+void ResumeUpdatingDirection();
+float SnapAngleToSides(float Angle, int32 Sides, float OffsetAngle);
+```
 
+Key widget functions in UDirectionIndicatorWidget (Blueprint-implementable):
+
+```cpp
+void UpdateDirection(float Angle);
+void StopUpdatingDirection(float Angle);
+void ResumeUpdatingDirection(float Angle);
+```
+
+***
+
+### Example Use Cases
+
+* **Compass HUD**:
+    - Attach `DirectionMasterComponent` to the player.
+    - Set `DirectionMode` to `Location` and specify a `TargetLocation` (e.g., a quest objective).
+    - Create a `DirectionIndicatorWidget` Blueprint to rotate an arrow image based on the angle.
+    - Enable `bHideWhenBehind` to hide the arrow when the objective is behind the player.
+* **Target Tracker**:
+    - Use `Target` mode to point at an enemy actor.
+    - Set `bUseCameraRotation` to `true` for screen-space tracking.
+    - Implement a flashing effect in the widget's `UpdateDirection` when the target is close.
+* **Manual Aiming**:
+    - Set `DirectionMode` to `Manual`.
+    - In the player Blueprint, capture gamepad input and call `UpdateDirectionFromInput` each tick.
+    - Adjust `InputSettings.DeadZoneThreshold` to fine-tune responsiveness.
+
+***
+
+### Contact
+
+For support or inquiries:
+Discord: Join our server at [support](https://discord.gg/D6q26s88Mr).
 
