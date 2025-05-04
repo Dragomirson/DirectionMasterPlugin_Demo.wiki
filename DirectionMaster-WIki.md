@@ -64,7 +64,6 @@ The plugin supports three direction modes, set via the `Direction Mode` property
 * **Target**:
     - Points toward a specified `Target Actor` (e.g., an enemy or objective).
     - Set the `Target Actor` property in the component.
-    - Choose between camera-based (screen-space) or world-space calculations using `Use Camera Rotation`.
 * **Location**:
     - Points toward a fixed Target Location in the world.
     - Set the Target Location property.
@@ -120,7 +119,6 @@ The `FDirectionSettings` struct in `DirectionMasterComponent` provides the follo
 | Property | Type | Description  | Default |
 | ------------- | ------------- | ------------- | ------------- |
 | `DirectionMode`  | `EDirectionMode` | Mode of direction calculation (`Manual`, `Target`, `Location`). | `Manual` |
-| `bUseCameraRotation`  | `bool`  | Use screen-space (true) or world-space (false) calculations. | `false` |
 | `DirectionOffsetAngle` | `float` | Offset for snapping angles (degrees). | `0.0` |
 | `DirectionSidesCount` | `int32` | Number of fixed directions for snapping (e.g., 4 for cardinal directions). | `4` |
 | `InputSettings.MouseSensitivity` | `float` | Sensitivity for manual input. | `1.0` |
@@ -194,7 +192,6 @@ void ResumeUpdatingDirection(float Angle);
     - Enable `bHideWhenBehind` to hide the arrow when the objective is behind the player.
 * **Target Tracker**:
     - Use `Target` mode to point at an enemy actor.
-    - Set `bUseCameraRotation` to `true` for screen-space tracking.
     - Implement a flashing effect in the widget's `UpdateDirection` when the target is close.
 * **Manual Aiming**:
     - Set `DirectionMode` to `Manual`.
