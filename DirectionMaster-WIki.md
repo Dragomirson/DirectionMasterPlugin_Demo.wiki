@@ -43,12 +43,12 @@
 
 ### Setting Up the Component
 
-* Add the Component:
+### Add the Component:
     - In the Unreal Editor, open an actor Blueprint (e.g., a player character or HUD manager).
     - Add the `DirectionMasterComponent` to the actor via the Components panel.
 ![image](https://github.com/user-attachments/assets/deddbffe-7984-4ee8-bc20-3cfaf6189498)
 
-* Assign a Widget:
+### Assign a Widget:
     - Create a Blueprint class derived from `DirectionIndicatorWidget`.
 ![image](https://github.com/user-attachments/assets/a61b1b4e-e74d-4f9c-b748-5afe2e988964)
 ![image](https://github.com/user-attachments/assets/8b4aa838-7e16-496c-ade2-b30662de51e0)
@@ -60,7 +60,7 @@
 ![image](https://github.com/user-attachments/assets/bfe2c2de-53f1-4597-bc95-ac39e0cbd840)
 ![image](https://github.com/user-attachments/assets/82a7658e-428e-4216-88f5-197995308b99)
 
-*Configure Settings:
+### Configure Settings:
     - In the `DirectionMasterComponent`, adjust the `Settings` struct to configure the direction mode, snapping, smoothing, and visual options (see Configuration Options ([#configuration-options](https://github.com/Dragomirson/DirectionMasterPlugin_Demo/wiki/DirectionMaster-WIki#configuration-options))).
 ![image](https://github.com/user-attachments/assets/864e8570-5393-4a2f-98fd-132dfd2e2f80)
 
