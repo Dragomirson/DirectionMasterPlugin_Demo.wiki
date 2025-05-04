@@ -60,6 +60,7 @@
 ![image](https://github.com/user-attachments/assets/c1f0b71a-e3f1-426e-993b-c8543e0193e1)
 
 - Implement the `UpdateDirection`, `StopUpdatingDirection`, and `ResumeUpdatingDirection` functions in the widget Blueprint to define its visual behavior (e.g., rotate an arrow image).
+
 ![image](https://github.com/user-attachments/assets/bfe2c2de-53f1-4597-bc95-ac39e0cbd840)
 ![image](https://github.com/user-attachments/assets/82a7658e-428e-4216-88f5-197995308b99)
 
