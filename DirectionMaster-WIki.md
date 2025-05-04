@@ -53,7 +53,7 @@
     - In the `DirectionMasterComponent`, set the `Direction Widget` property to an instance of your widget Blueprint.
     - Implement the `UpdateDirection`, `StopUpdatingDirection`, and `ResumeUpdatingDirection` functions in the widget Blueprint to define its visual behavior (e.g., rotate an arrow image).
 *Configure Settings:
-    - In the `DirectionMasterComponent`, adjust the `Settings` struct to configure the direction mode, snapping, smoothing, and visual options (see Configuration Options (#configuration-options)).
+    - In the `DirectionMasterComponent`, adjust the `Settings` struct to configure the direction mode, snapping, smoothing, and visual options (see Configuration Options ([#configuration-options](https://github.com/Dragomirson/DirectionMasterPlugin_Demo/wiki/DirectionMaster-WIki#configuration-options))).
 
 ### Configuring Direction Modes
 
