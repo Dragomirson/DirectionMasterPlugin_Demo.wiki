@@ -32,8 +32,7 @@
 ## Installation
 
 1. **Download the Plugin**:
-    - Clone the repository or download the ZIP file from GitHub.
-    - Place the `DirectionMaster` folder in your project's `Plugins` directory (e.g., `YourProject/Plugins/DirectionMaster`).
+    - Download plugin on Fab
 2. Enable the Plugin:
     - Open your project in Unreal Editor.
     - Go to **Edit** > **Plugins**.
