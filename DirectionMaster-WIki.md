@@ -53,6 +53,9 @@
 ![image](https://github.com/user-attachments/assets/a61b1b4e-e74d-4f9c-b748-5afe2e988964)
 ![image](https://github.com/user-attachments/assets/8b4aa838-7e16-496c-ade2-b30662de51e0)
 
+- Add your Arrow Image to Widget
+![image](https://github.com/user-attachments/assets/4c3fb690-ad62-4492-8033-5ec29d6368bf)
+
 - In the `DirectionMasterComponent`, set the `Direction Widget` property to an instance of your widget Blueprint.
 ![image](https://github.com/user-attachments/assets/c1f0b71a-e3f1-426e-993b-c8543e0193e1)
 
