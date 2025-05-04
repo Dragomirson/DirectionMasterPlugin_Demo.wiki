@@ -62,6 +62,8 @@
 
 *Configure Settings:
     - In the `DirectionMasterComponent`, adjust the `Settings` struct to configure the direction mode, snapping, smoothing, and visual options (see Configuration Options ([#configuration-options](https://github.com/Dragomirson/DirectionMasterPlugin_Demo/wiki/DirectionMaster-WIki#configuration-options))).
+![image](https://github.com/user-attachments/assets/864e8570-5393-4a2f-98fd-132dfd2e2f80)
+
 
 ### Configuring Direction Modes
 
