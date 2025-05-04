@@ -8,10 +8,10 @@
 
 ## Features
 
-* Multiple Direction Modes:
--  Manual: Control direction using mouse, gamepad, or custom input.
-- Target: Point toward a specified actor (e.g., an enemy or objective).
-- Location: Point toward a fixed world location.
+1. **Multiple Direction Modes:**
+    - Manual: Control direction using mouse, gamepad, or custom input.
+    - Target: Point toward a specified actor (e.g., an enemy or objective).
+    - Location: Point toward a fixed world location. 
 
 Smooth Direction Transitions: Interpolates angles for fluid movement using configurable smoothing speed.
 
