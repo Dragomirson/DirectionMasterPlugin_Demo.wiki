@@ -44,24 +44,25 @@
 ### Setting Up the Component
 
 ### Add the Component:
-    - In the Unreal Editor, open an actor Blueprint (e.g., a player character or HUD manager).
-    - Add the `DirectionMasterComponent` to the actor via the Components panel.
+- In the Unreal Editor, open an actor Blueprint (e.g., a player character or HUD manager).
+- Add the `DirectionMasterComponent` to the actor via the Components panel.
 ![image](https://github.com/user-attachments/assets/deddbffe-7984-4ee8-bc20-3cfaf6189498)
 
 ### Assign a Widget:
-    - Create a Blueprint class derived from `DirectionIndicatorWidget`.
+- Create a Blueprint class derived from `DirectionIndicatorWidget`.
 ![image](https://github.com/user-attachments/assets/a61b1b4e-e74d-4f9c-b748-5afe2e988964)
 ![image](https://github.com/user-attachments/assets/8b4aa838-7e16-496c-ade2-b30662de51e0)
 
-    - In the `DirectionMasterComponent`, set the `Direction Widget` property to an instance of your widget Blueprint.
+- In the `DirectionMasterComponent`, set the `Direction Widget` property to an instance of your widget Blueprint.
 ![image](https://github.com/user-attachments/assets/c1f0b71a-e3f1-426e-993b-c8543e0193e1)
 
-    - Implement the `UpdateDirection`, `StopUpdatingDirection`, and `ResumeUpdatingDirection` functions in the widget Blueprint to define its visual behavior (e.g., rotate an arrow image).
+- Implement the `UpdateDirection`, `StopUpdatingDirection`, and `ResumeUpdatingDirection` functions in the widget Blueprint to define its visual behavior (e.g., rotate an arrow image).
 ![image](https://github.com/user-attachments/assets/bfe2c2de-53f1-4597-bc95-ac39e0cbd840)
 ![image](https://github.com/user-attachments/assets/82a7658e-428e-4216-88f5-197995308b99)
 
 ### Configure Settings:
-    - In the `DirectionMasterComponent`, adjust the `Settings` struct to configure the direction mode, snapping, smoothing, and visual options (see Configuration Options ([#configuration-options](https://github.com/Dragomirson/DirectionMasterPlugin_Demo/wiki/DirectionMaster-WIki#configuration-options))).
+- In the `DirectionMasterComponent`, adjust the `Settings` struct to configure the direction mode, snapping, smoothing, and visual options (see Configuration Options ([#configuration-options](https://github.com/Dragomirson/DirectionMasterPlugin_Demo/wiki/DirectionMaster-WIki#configuration-options))).
+
 ![image](https://github.com/user-attachments/assets/864e8570-5393-4a2f-98fd-132dfd2e2f80)
 
 
@@ -200,7 +201,7 @@ void ResumeUpdatingDirection(float Angle);
 * **Compass HUD**:
     - Attach `DirectionMasterComponent` to the player.
     - Set `DirectionMode` to `Location` and specify a `TargetLocation` (e.g., a quest objective).
-    - Create a `DirectionIndicatorWidget` Blueprint to rotate an arrow image based on the angle.
+    - [Create](https://github.com/Dragomirson/DirectionMasterPlugin_Demo/wiki/DirectionMaster-WIki/_edit#assign-a-widget) a `DirectionIndicatorWidget` Blueprint to rotate an arrow image based on the angle.
     - Enable `bHideWhenBehind` to hide the arrow when the objective is behind the player.
 * **Target Tracker**:
     - Use `Target` mode to point at an enemy actor.
