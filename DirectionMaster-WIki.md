@@ -211,8 +211,12 @@ void ResumeUpdatingDirection(float Angle);
     - Implement a flashing effect in the widget's `UpdateDirection` when the target is close.
 * **Manual Aiming**:
     - Set `DirectionMode` to `Manual`.
-    - In the player Blueprint, capture gamepad input and call `UpdateDirectionFromInput` each tick.
+    - In your Blueprint, for the mouse or gamepad event, call the `Update Direction From Input` command.
+![image](https://github.com/user-attachments/assets/205cd9a9-7665-4e97-80a2-1fe42fb1fa60)
+    - Call `Resume Updating Direction` or `Stop Updating Direction` at the desired location to stop and resume updating the direction.
+![image](https://github.com/user-attachments/assets/bd7f659b-58ad-45f7-9ad5-1164ba5dc923)
     - Adjust `InputSettings.DeadZoneThreshold` to fine-tune responsiveness.
+
 
 ***
 
