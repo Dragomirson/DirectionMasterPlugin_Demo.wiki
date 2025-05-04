@@ -201,7 +201,7 @@ void ResumeUpdatingDirection(float Angle);
 * **Compass HUD**:
     - Attach `DirectionMasterComponent` to the player.
     - Set `DirectionMode` to `Location` and specify a `TargetLocation` (e.g., a quest objective).
-    - [Create](https://github.com/Dragomirson/DirectionMasterPlugin_Demo/wiki/DirectionMaster-WIki/_edit#assign-a-widget) a `DirectionIndicatorWidget` Blueprint to rotate an arrow image based on the angle.
+    - [Create](https://github.com/Dragomirson/DirectionMasterPlugin_Demo/wiki/DirectionMaster-WIki#assign-a-widget) a `DirectionIndicatorWidget` Blueprint to rotate an arrow image based on the angle.
     - Enable `bHideWhenBehind` to hide the arrow when the objective is behind the player.
 * **Target Tracker**:
     - Use `Target` mode to point at an enemy actor.
