@@ -17,15 +17,13 @@
 
 3. **Angle Snapping:** Snap angles to fixed directions (e.g., 4, 8, or 16 sides) with customizable offset.
 
-4. **Camera-Based Calculations:** Option to calculate direction based on screen-space (beacon mode) or world-space (compass mode).
+4. **Visibility Control:** Hide the indicator when the target is behind the camera.
 
-5. **Visibility Control:** Hide the indicator when the target is behind the camera.
+5. **Blueprint-Friendly:** Exposes properties and functions for easy configuration in Unreal Editor.
 
-6. **Blueprint-Friendly:** Exposes properties and functions for easy configuration in Unreal Editor.
+6. **Customizable UI:** Integrates with a `UUserWidget` for flexible visual representation.
 
-7. **Customizable UI:** Integrates with a `UUserWidget` for flexible visual representation.
-
-8. **Input Handling:** Supports dead zone thresholds for gamepad or mouse input.
+7. **Input Handling:** Supports dead zone thresholds for gamepad or mouse input.
 
 ***
 
