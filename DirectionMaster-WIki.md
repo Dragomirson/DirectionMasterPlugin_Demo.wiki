@@ -46,6 +46,16 @@
 
 ### Setting Up the Component
 
+* Add the Component:
+    - In the Unreal Editor, open an actor Blueprint (e.g., a player character or HUD manager).
+    - Add the `DirectionMasterComponent` to the actor via the Components panel.
+* Assign a Widget:
+    - Create a Blueprint class derived from `DirectionIndicatorWidget`.
+    - In the `DirectionMasterComponent`, set the `Direction Widget` property to an instance of your widget Blueprint.
+    - Implement the `UpdateDirection`, `StopUpdatingDirection`, and `ResumeUpdatingDirection` functions in the widget Blueprint to define its visual behavior (e.g., rotate an arrow image).
+*Configure Settings:
+    - In the `DirectionMasterComponent`, adjust the `Settings` struct to configure the direction mode, snapping, smoothing, and visual options (see Configuration Options (#configuration-options)).
+
 
 
 
