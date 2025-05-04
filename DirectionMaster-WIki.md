@@ -65,7 +65,7 @@
 ![image](https://github.com/user-attachments/assets/864e8570-5393-4a2f-98fd-132dfd2e2f80)
 
 
-### Configuring Direction Modes
+## Configuring Direction Modes
 
 The plugin supports three direction modes, set via the `Direction Mode` property:
 
@@ -81,7 +81,7 @@ The plugin supports three direction modes, set via the `Direction Mode` property
     - Set the Target Location property.
     - Supports vertical (pitch) calculations for 3D direction indicators.
 
-### Customizing the Widget
+## Customizing the Widget
 
 * Create a Blueprint class inheriting from `DirectionIndicatorWidget`.
 * Implement the following functions in the Blueprint:
@@ -90,7 +90,7 @@ The plugin supports three direction modes, set via the `Direction Mode` property
     - `ResumeUpdatingDirection`: Resume updates (e.g., animate the arrow back to active).
 * Example: Rotate a UI image based on the `Angle` parameter using a `Set Render Transform Angle` node.
 
-### Blueprint Integration
+## Blueprint Integration
 
 * **Add to HUD**:
     - Add the `DirectionIndicatorWidget` to your game's HUD Blueprint.
@@ -104,7 +104,7 @@ The plugin supports three direction modes, set via the `Direction Mode` property
 
 ***
 
-### Code Structure
+## Code Structure
 
 The plugin is organized into the following files:
 * **DirectionMaster.h/.cpp**: Module interface for plugin initialization and shutdown.
@@ -124,7 +124,7 @@ Key classes:
 
 ***
 
-### Configuration Options
+## Configuration Options
 
 The `FDirectionSettings` struct in `DirectionMasterComponent` provides the following properties:
 
@@ -147,7 +147,7 @@ Additional component properties:
 
 ***
 
-### Blueprint Functions
+## Blueprint Functions
 
 The following functions are exposed to Blueprints:
 
@@ -171,7 +171,7 @@ StopUpdatingDirection**: Pauses direction updates and notifies the widget.
 
 ***
 
-### C++ Functions
+## C++ Functions
 
 Key functions in `UDirectionMasterComponent`:
 
@@ -195,7 +195,7 @@ void ResumeUpdatingDirection(float Angle);
 
 ***
 
-### Example Use Cases
+## Example Use Cases
 
 * **Compass HUD**:
     - Attach `DirectionMasterComponent` to the player.
@@ -212,7 +212,7 @@ void ResumeUpdatingDirection(float Angle);
 
 ***
 
-### Contact
+## Contact
 
 For support or inquiries:
 Discord: Join our server at [support](https://discord.gg/D6q26s88Mr).
